@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, My Love!</title>
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Outfit:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Fullscreen Canvas for heart & sparkle particle system -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Visual Soundwave Overlay & Floating Music Control -->
+    <div id="music-widget" class="glass-panel hidden">
+        <button id="music-toggle" aria-label="Toggle Music">
+            <svg class="icon-play" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z" fill="currentColor" />
+            </svg>
+            <svg class="icon-pause hidden" viewBox="0 0 24 24">
+                <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" fill="currentColor" />
+            </svg>
+        </button>
+        <div class="sound-wave">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+        <span class="track-info">Dreamy Romance Synth</span>
+    </div>
+
+    <!-- Atmosphere Picker Widget -->
+    <div id="atmosphere-widget" class="glass-panel hidden">
+        <button class="atmosphere-btn active" data-mode="hearts" title="Hearts Atmosphere"
+            aria-label="Hearts Atmosphere">💕</button>
+        <button class="atmosphere-btn" data-mode="stars" title="Stars Atmosphere"
+            aria-label="Stars Atmosphere">✨</button>
+        <button class="atmosphere-btn" data-mode="roses" title="Roses Atmosphere"
+            aria-label="Roses Atmosphere">🌹</button>
+        <button class="atmosphere-btn" data-mode="shooting" title="Shooting Stars"
+            aria-label="Shooting Stars">☄️</button>
+    </div>
+
+    <!-- Screen 1: The Entrance Gate (Envelope) -->
+    <div id="landing-screen" class="flex-center">
+        <div class="envelope-container">
+            <div class="envelope">
+                <div class="flap"></div>
+                <div class="pocket"></div>
+                <div class="letter">
+                    <div class="letter-preview">
+                        <h3>A Message For You</h3>
+                        <p>Waiting to be unlocked on your special day...</p>
+                    </div>
+                </div>
+                <div class="wax-seal-wrapper">
+                    <div id="wax-seal">
+                        <svg viewBox="0 0 100 100" class="seal-svg">
+                            <circle cx="50" cy="50" r="40" fill="#cc1f46" stroke="#aa0c2e" stroke-width="3" />
+                            <path
+                                d="M50 25 C40 25, 30 35, 30 45 C30 60, 50 78, 50 78 C50 78, 70 60, 70 45 C70 35, 60 25, 50 25 Z"
+                                fill="#ff4d79" />
+                            <path
+                                d="M50 32 C43 32, 37 38, 37 45 C37 55, 50 68, 50 68 C50 68, 63 55, 63 45 C63 38, 57 32, 50 32 Z"
+                                fill="#990022" opacity="0.4" />
+                        </svg>
+                        <div class="seal-pulse"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="envelope-hint">Click The Wax Seal To Unlock My Feelings For You My Love</div>
+        </div>
+    </div>
+
+    <!-- Screen 2: The Main Interactive Portal -->
+    <main id="main-portal" class="container hidden">
+        <header class="main-header text-center">
+            <h1 class="glow-text romantic-title">Happy Birthday To My Love</h1>
+            <p class="subtitle">A magical space created just for you. Explore the tricks and secrets hidden below.</p>
+        </header>
+
+        <!-- Main Responsive Grid -->
+        <div class="interactive-grid">
+
+            <!-- Card 1: Make a Wish -->
+            <div class="card glass-panel" id="cake-card-teaser">
+                <div class="card-badge">Blow Out!</div>
+                <h2>Make a Wish</h2>
+                <p class="card-desc">Light the digital birthday candles, blow them out, and make a secret wish that goes
+                    straight to the stars.</p>
+                <div class="teaser-icon">🎂🕯️✨</div>
+                <button class="glow-btn-solid explore-btn" data-interaction="cake">Light Candles 🎂</button>
+            </div>
+
+            <!-- Card 2: Will You Be Mine? -->
+            <div class="card glass-panel" id="proposal-card-teaser">
+                <div class="card-badge">The Ultimate Choice</div>
+                <h2>Will You Be Mine?</h2>
+                <p class="card-desc">Answer a simple question: will you continue to be my wife for now and forever</p>
+                <div class="teaser-icon">💍💝🔐</div>
+                <button class="glow-btn-solid explore-btn" data-interaction="proposal">Reveal Proposal 💘</button>
+            </div>
+
+            <!-- Card 3: Match Our Symbols -->
+            <div class="card glass-panel" id="game-card-teaser">
+                <div class="card-badge">Memory Lane</div>
+                <h2>Match Our Symbols</h2>
+                <p class="card-desc">Flip and match cards representing the symbols of our unique love language to unlock
+                    a secret message.</p>
+                <div class="teaser-icon">🎴💕🌸</div>
+                <button class="glow-btn-solid explore-btn" data-interaction="memory">Play Memory Match 🎴</button>
+            </div>
+
+            <!-- Card 4: Send a Wish to the Stars -->
+            <div class="card glass-panel" id="wish-card-teaser">
+                <div class="card-badge">Wish Wall</div>
+                <h2>Floating Wish Wall</h2>
+                <p class="card-desc">Type your birthday dreams or wishes and release them as glowing cosmic bubbles
+                    floating up the sky.</p>
+                <div class="teaser-icon">🎈☄️🌌</div>
+                <button class="glow-btn-solid explore-btn" data-interaction="wish">Write Birthday Wish ☄️</button>
+            </div>
+
+            <!-- Card 5: Cupid's Love Level Meter -->
+            <div class="card glass-panel" id="meter-card-teaser">
+                <div class="card-badge">Cupid's Meter</div>
+                <h2>Love Level Meter</h2>
+                <p class="card-desc">Measure the exact level of your love for me today. Let's see if you can break the
+                    thermometer!</p>
+                <div class="teaser-icon">🌡️❤️📈</div>
+                <button class="glow-btn-solid explore-btn" data-interaction="slider">Measure My Love 🌡️</button>
+            </div>
+
+            <!-- Card 6: Cupid's Compatibility Calculator -->
+            <div class="card glass-panel" id="calculator-card-teaser">
+                <div class="card-badge">Destiny Match</div>
+                <h2>Destiny Calculator</h2>
+                <p class="card-desc">Enter our names to run a simulated cosmic compatibility check, verified by the
+                    Cupid constellation.</p>
+                <div class="teaser-icon">🔮🪐💫</div>
+                <button class="glow-btn-solid explore-btn" data-interaction="destiny">Test Destiny Compatibility
+                    🔮</button>
+            </div>
+
+            <!-- Card 7: Love Lock Box -->
+            <div class="card glass-panel" id="lock-card-teaser">
+                <div class="card-badge">Secret Treasure</div>
+                <h2>Love Lock Box</h2>
+                <p class="card-desc">A box wrapped with a symbol code combination lock. Crack the padlock to claim
+                    romantic date vouchers!</p>
+                <div class="teaser-icon">🔒💖🎁</div>
+                <button class="glow-btn-solid explore-btn" data-interaction="lock">Unlock Secret Box 🔒</button>
+            </div>
+
+            <!-- Card 8: Polaroid Stack -->
+            <div class="card glass-panel" id="polaroid-card-teaser">
+                <div class="card-badge">Sweet Memories</div>
+                <h2>Moments Polaroid Album</h2>
+                <p class="card-desc">Flip through the polaroid sheets of our love story to revisit our cozy dates and
+                    scenic sunset escapes.</p>
+                <div class="teaser-icon">📸🌅☕</div>
+                <button class="glow-btn-solid explore-btn" data-interaction="polaroid">Open Polaroid Album 📸</button>
+            </div>
+
+            <!-- Card 9: Cultivate the Rose -->
+            <div class="card glass-panel" id="bloom-card-teaser">
+                <div class="card-badge">Grow Our Love</div>
+                <h2>Cultivate the Rose</h2>
+                <p class="card-desc">Click the watering can to nourish a magical sprout vine. Watch a beautiful rose bud
+                    grow and bloom in real-time.</p>
+                <div class="teaser-icon">🌱💦🌹</div>
+                <button class="glow-btn-solid explore-btn" data-interaction="rose">Nourish the Rose 🌹</button>
+            </div>
+
+            <!-- Card 10: Heartbeat Tuner -->
+            <div class="card glass-panel" id="heartbeat-card-teaser">
+                <div class="card-badge">Heartbeat Sync</div>
+                <h2>Heartbeat Tuner</h2>
+                <p class="card-desc">Press and hold your finger on the pulse scanner to sync our heartbeat patterns into
+                    absolute harmony.</p>
+                <div class="teaser-icon">💓🎧🥁</div>
+                <button class="glow-btn-solid explore-btn" data-interaction="heartbeat">Tune Heartbeats 💓</button>
+            </div>
+
+            <!-- Card 11: Jar of Whispers -->
+            <div class="card glass-panel" id="love-jar-card-teaser">
+                <div class="card-badge">Jar of Whispers</div>
+                <h2>Jar of Confessions</h2>
+                <p class="card-desc">Reach inside a glass jar containing handwritten paper scrolls. Draw a scroll to
+                    read a whisper from my heart.</p>
+                <div class="teaser-icon">🏺📜✨</div>
+                <button class="glow-btn-solid explore-btn" data-interaction="jar">Draw Love Confession 🏺</button>
+            </div>
+
+        </div>
+
+        <footer class="main-footer text-center">
+            <p>Made with 💖 and some magical code for you.</p>
+        </footer>
+    </main>
+
+    <!-- Hidden overlay modal for the beautiful Love Letter revelation -->
+    <div id="letter-modal" class="modal-overlay flex-center hidden">
+        <div class="modal-card glass-panel animate-pop">
+            <button class="close-modal" id="close-letter">&times;</button>
+            <div class="letter-paper">
+                <div class="letter-header">
+                    <svg viewBox="0 0 100 100" class="letter-heart-icon">
+                        <path
+                            d="M50 82C50 82 85 53 85 32C85 17 73 5 58 5C49 5 42 10 38 17C34 10 27 5 18 5C3 5 -9 17 -9 32C-9 53 26 82 26 82 Z"
+                            fill="#cc1f46" />
+                    </svg>
+                    <h2 class="romantic-title">To My Loveeee...</h2>
+                </div>
+                <div class="letter-content-scroll">
+                    <p class="typewriter-text" id="love-letter-body"></p>
+                </div>
+                <div class="letter-footer">
+                    <p class="signature">Yours, Always and Forever ❤️</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden overlay modal for the Whispers scrolls -->
+    <div id="scroll-modal" class="modal-overlay flex-center hidden">
+        <div class="scroll-modal-card glass-panel animate-pop">
+            <button class="close-modal" id="close-scroll">&times;</button>
+            <div class="scroll-parchment">
+                <div class="scroll-deco-heart">💖</div>
+                <p class="scroll-content" id="scroll-body"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fullscreen pulse overlay for heartbeat tuner -->
+    <div id="screen-pulse" class="screen-heart-pulse"></div>
+
+    <!-- Hidden overlay for celebration alerts -->
+    <div id="celebration-overlay" class="celebration-screen flex-center hidden">
+        <div class="celebration-content text-center">
+            <div class="big-heart">💖</div>
+            <h1 class="glow-text-gold romantic-title">Happy Birthday To You Aammr Sundor Deem Bou</h1>
+            <p id="celebration-subtext">May all your wishes come true today!</p>
+            <button id="close-celebration" class="glow-btn-solid">Back to Portal</button>
+        </div>
+    </div>
+
+    <!-- Cinematic Immersive Theater Modal Overlay -->
+    <div id="theater-modal" class="theater-overlay">
+        <div class="theater-card glass-panel">
+            <button class="close-theater" id="close-theater">&times;</button>
+            <div class="theater-content" id="theater-content">
+                <!-- Dynamic large sandbox generated on click -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
